@@ -4,19 +4,20 @@
 
 ## 备份内容
 
-- `iRingo.LocationService.sgmodule`：模块本体，从手机上原样导出，未改动。
+- `iRingo.LocationService.sgmodule`：模块本体，从手机上导出，仅把三处 `script-path=` 由已删除的原仓库链接改成本仓库 raw 链接，其余原样（原版见 git 历史首次提交）。
+- `response.bundle.js`、`request.bundle.js`：模块引用的两个脚本文件，v1.0.1 原版（见下）。
 - 本 README。
 
-## 注意：两个脚本文件不在此备份里
+## 脚本文件已找回（2026-11-25）
 
-模块的 `[Script]` 段引用的两个脚本文件不在本仓库中：
+两个脚本文件已从第三方镜像仓库找回，是 v1.0.1 的原版发布件（非重建）：
 
-- `response.bundle.js`
-- `request.bundle.js`
+- 来源：`https://github.com/BOBOLAOSHIV587/Rules`（`JS/iRingo/LocationService/JS/` 目录，该仓库镜像了 iRingo 各模块的文件）
+- `response.bundle.js`：461,792 字节，SHA-256 `c3cbe06b7dc684d35c69018c732abd5ed67e4c63a31badeb7fa63fd81dd42284`
+- `request.bundle.js`：459,760 字节，SHA-256 `7d5485f6420b8505e7636423a04bfd75bdded10e37b9f667cf958b6f5711658d`
+- 核对：两个文件开头的 banner 均为 `Version: 1.0.1`、`Date: 2025/10/24 16:48:40`（与 v1.0.1 tag 提交 2025-10-24 16:47:52 吻合，为 CI 构建后 48 秒的发布件）；`node --check` 语法校验通过；内容含 GeoCountryCode、`gspe1-ssl.ls.apple.com/pep/gcc`、AutoNavi Dispatcher 的 GEOPD protobuf 编解码（`PlaceRequest`/`PlaceResponse`、`fromBinary`/`toBinary`、`ISO_3166`、`REVERSE_GEOCODING`），与 LocationService 的功能一致，不是 Siri/Maps 的同名 bundle。
 
-它们原先托管在已删除仓库的 Release v1.0.1 附件里（`github.com/NSRingo/LocationService/releases/download/v1.0.1/*.bundle.js`），现均已 404；Wayback Machine 上也没有存档。Surge 手机端有缓存副本，但无法通过 MCP 导出。
-
-也就是说：**只凭本仓库无法完整重装此模块**——重装后 Surge 会因下载不到这两个脚本而失效。如日后找回这两个脚本文件，把它们放进本仓库，并把模块里两处 `script-path=` 改成本仓库的 raw 链接，即可恢复使用。
+**已改好，可直接重装**：模块本体里的三处 `script-path=`（两处 response、一处 request）已改成本仓库的 raw 链接（`https://raw.githubusercontent.com/hjh102694/iRingo-LocationService-/main/`），直接安装本仓库的模块即可，Surge 能下载到这两个脚本。
 
 ## 其他
 
